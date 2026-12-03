@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Форма</title>
+    <style>
+        body { font-family: Arial; margin: 70px; }
+        input, textarea { width: 400px; padding: 5px; margin-bottom: 10px; display: block; }
+    </style>
+</head>
+<body>
+    <h1>{% if form.instance.pk %}Редактировать{% else %}Создать{% endif %} статью</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+        <a href="{% url 'list' %}">Назад</a>
+    </form>
+</body>
+</html>
